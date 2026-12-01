@@ -14,7 +14,8 @@ pub fn page_location(bookmark_index: usize) -> (usize, usize) {
 ///
 /// # Safety
 ///
-/// `out_page` and `out_slot` must be valid, writable pointers.
+/// `out_page` and `out_slot` must each be non-null, aligned, and valid for
+/// writes.
 #[unsafe(export_name = "bm_page_location")]
 pub unsafe extern "C" fn bm_page_location_ffi(
     bookmark_index: usize,
@@ -23,7 +24,8 @@ pub unsafe extern "C" fn bm_page_location_ffi(
 ) {
     let (page, slot) = page_location(bookmark_index);
 
-    // SAFETY: the caller guarantees both pointers are valid and writable.
+    // SAFETY: the caller guarantees that both pointers are non-null, aligned,
+    // and valid for writes.
     unsafe {
         out_page.write(page);
         out_slot.write(slot);
