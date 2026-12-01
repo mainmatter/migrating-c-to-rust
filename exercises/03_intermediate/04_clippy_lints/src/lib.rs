@@ -50,17 +50,16 @@ pub fn status() {}
 
 /// # Safety
 ///
-/// `bytes` must be aligned for `u32`, i.e. its address must be a multiple of
-/// four.
-pub unsafe fn pointer_casts(bytes: *const u8) {
-    // SAFETY: the caller guarantees that `bytes` is aligned for `u32`, which is
-    // the requirement `cast_ptr_alignment` cannot verify on its own.
+/// `bytes` must be non-null, aligned for `u32`, and point to four initialized
+/// bytes within the same allocation.
+pub unsafe fn pointer_casts(bytes: *const u8) -> u32 {
+    // `cast_ptr_alignment` can't see the caller's guarantee that `bytes` is
+    // aligned for `u32`, so the cast is fine here.
     #[allow(clippy::cast_ptr_alignment)]
-    let _word = bytes.cast::<u32>();
-    // SAFETY: same as above. `cast` is the idiomatic replacement for the
-    // pointer transmute the C code used; it cannot change constness.
-    #[allow(clippy::cast_ptr_alignment)]
-    let _word = bytes.cast::<u32>();
+    let word = bytes.cast::<u32>();
+    // SAFETY: the caller guarantees that `bytes` is non-null, aligned for
+    // `u32`, and points to four initialized bytes within the same allocation.
+    unsafe { *word }
 }
 
 #[cfg(test)]
