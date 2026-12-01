@@ -59,7 +59,8 @@ writes its two results through the pointers:
 # }
 /// # Safety
 ///
-/// `out_minutes` and `out_seconds` must be valid, writable pointers.
+/// `out_minutes` and `out_seconds` must each be non-null, aligned, and valid
+/// for writes.
 #[unsafe(export_name = "split_duration")]
 pub unsafe extern "C" fn split_duration_ffi(
     total_seconds: u32,

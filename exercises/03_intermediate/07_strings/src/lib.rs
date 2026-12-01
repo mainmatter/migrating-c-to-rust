@@ -16,7 +16,7 @@ pub fn tag_name(tag: &str) -> &str {
 /// # Safety
 ///
 /// A non-null `tag` must point to a live, NUL-terminated byte string. `out_len`
-/// must be a valid, writable pointer.
+/// must be non-null, aligned, and valid for writes.
 #[unsafe(export_name = "bm_tag_name")]
 pub unsafe extern "C" fn bm_tag_name_ffi(tag: *const c_char, out_len: *mut usize) -> *const u8 {
     // TODO 2 OF 2: Reject null, borrow the input as `CStr`, convert it to
