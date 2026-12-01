@@ -50,22 +50,21 @@ pub fn status() {}
 
 /// # Safety
 ///
-/// `bytes` must be aligned for `u32`, i.e. its address must be a multiple of
-/// four.
-pub unsafe fn pointer_casts(bytes: *const u8) {
-    // SAFETY: the caller guarantees that `bytes` is aligned for `u32`, which is
-    // the requirement `cast_ptr_alignment` cannot verify on its own.
+/// `bytes` must be non-null, aligned for `u32`, and point to four initialized
+/// bytes within the same allocation.
+pub unsafe fn pointer_casts(bytes: *const u8) -> u32 {
+    // `cast_ptr_alignment` can't see the caller's guarantee that `bytes` is
+    // aligned for `u32`, so the cast is fine here.
     #[allow(clippy::cast_ptr_alignment)]
-    let _word = bytes.cast::<u32>();
-    // SAFETY: same as above. `cast` is the idiomatic replacement for the
-    // pointer transmute the C code used; it cannot change constness.
-    #[allow(clippy::cast_ptr_alignment)]
-    let _word = bytes.cast::<u32>();
+    let word = bytes.cast::<u32>();
+    // SAFETY: the caller guarantees that `bytes` is non-null, aligned for
+    // `u32`, and points to four initialized bytes within the same allocation.
+    unsafe { *word }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::second_byte;
+    use super::{pointer_casts, second_byte};
 
     #[test]
     fn reads_the_second_byte() {
@@ -73,5 +72,15 @@ mod tests {
 
         // SAFETY: `bytes` has two initialized elements.
         assert_eq!(unsafe { second_byte(bytes.as_ptr()) }, b'b');
+    }
+
+    #[test]
+    fn reads_a_word() {
+        let word = 0x0102_0304_u32;
+
+        // SAFETY: `word` is a live, aligned `u32`, so its address is non-null,
+        // aligned for `u32`, and points to four initialized bytes.
+        let read = unsafe { pointer_casts((&raw const word).cast::<u8>()) };
+        assert_eq!(read, word);
     }
 }
