@@ -7,8 +7,6 @@
 //! raw-pointer functions must document their safety contract, and FFI functions
 //! must use FFI-safe types.
 
-use core::mem;
-
 pub struct bm_db {
     pub value: u32,
 }
@@ -39,9 +37,9 @@ pub fn first_byte(bytes: *const u8) -> u8 {
 /// This function has no safety requirements.
 pub fn status() {}
 
-pub fn pointer_casts(bytes: *const u8) {
-    let _word = bytes as *const u32;
-    let _word = unsafe { mem::transmute::<*const u8, *const u32>(bytes) };
+pub fn pointer_casts(bytes: *const u8) -> u32 {
+    let word = bytes as *const u32;
+    unsafe { *word }
 }
 
 #[cfg(test)]
