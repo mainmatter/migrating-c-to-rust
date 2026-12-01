@@ -220,45 +220,6 @@ sampled CPU time accumulated. Then record a profile for the C implementation, or
 for the version before your change, and compare it with the new profile. This
 shows which functions now take more CPU time and explains the slower benchmark.
 
-[Hotpath][hotpath] is useful when you want timing or allocation measurements for
-a small set of functions in an application. Its instrumentation is disabled
-unless you enable the corresponding Cargo features:
-
-```toml
-# Cargo.toml
-[dependencies]
-hotpath = "0.24"
-
-[features]
-hotpath = ["hotpath/hotpath"]
-hotpath-alloc = ["hotpath/hotpath-alloc"]
-```
-
-Mark the functions you want to measure and the application's entry point:
-
-```rust,no_run
-#[hotpath::measure] // time every call to this function
-fn normalize_url(raw: &str) -> String {
-    // ...
-}
-
-#[hotpath::main] // install the reporter, print the table on exit
-fn main() {
-    // ...
-}
-```
-
-```bash
-cargo run --release --features='hotpath,hotpath-alloc'
-```
-
-Hotpath can also write JSON reports for CI. Its `hotpath-utils` command compares
-reports from the pull request and the base branch, including per-function timing
-and allocation differences.[^hotpath-ci] This is useful for watching a few
-representative application paths. Keep Divan for controlled microbenchmarks, and
-disable Hotpath while collecting the final Divan numbers because instrumentation
-changes the code being measured.
-
 ## Head to the exercise
 
 The exercise is in `exercises/03_intermediate/11_benchmarking`. It ships with
@@ -279,15 +240,10 @@ pins it down rather than asking you to reproduce it.
     environment variable. See the
     [`cc::Build::opt_level` documentation][cc-opt].
 
-[^hotpath-ci]: The [Hotpath CI guide][hotpath-ci] shows how to produce the head
-    and base JSON reports and compare them in GitHub Actions.
-
 [cargo-bench]: https://doc.rust-lang.org/cargo/commands/cargo-bench.html
 [cc-opt]: https://docs.rs/cc/latest/cc/struct.Build.html#method.opt_level
 [bencher]: https://bencher.dev/
 [criterion]: https://github.com/criterion-rs/criterion.rs
 [divan]: https://docs.rs/divan/latest/divan/
-[hotpath]: https://docs.rs/hotpath/latest/hotpath/
-[hotpath-ci]: https://hotpath.rs/ci_integration
 [samply]: https://docs.rs/cargo-samply/latest/cargo_samply/
 [unstable-test]: https://doc.rust-lang.org/unstable-book/library-features/test.html
