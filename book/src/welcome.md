@@ -156,10 +156,10 @@ low-level infrastructure. He is the lead author of k23, an experimental
 high-reliability operating system. As a TC39 Invited Expert, he helps shape the
 future of the web by bringing non-browser perspectives to JavaScript language
 standardization.\
-Dax Huiberts is a Rust Engineering Consultant with Mainmatter with 20 years of
-experience building and scaling production systems. He specializes in turning
-slow, fragile systems into fast, reliable ones, from performance-critical Rust
-to thorough PostgreSQL tuning.\
+Dax Huiberts is a Rust Engineering Consultant with Mainmatter. He has 20 years
+of experience building and scaling production systems, and specializes in
+turning slow, fragile systems into fast, reliable ones, from
+performance-critical Rust to thorough PostgreSQL tuning.\
 Artur Jakubiec is a long-time C/C++ engineer and was one of the main developers
 of Cubasis. He is now a Rust Engineering Consultant with Mainmatter.\
 Magnus Markling has been building software professionally since 2006. He spent
