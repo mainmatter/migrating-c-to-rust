@@ -41,7 +41,9 @@ unsafe extern "C" fn tag_byte_len(tag: *const c_char) -> usize {
 
 `from_ptr` is `unsafe` because Rust can't determine how much memory is readable
 or whether a NUL terminator will be found. The resulting `&CStr` borrows the
-original allocation and can't outlive it.
+original allocation, but the compiler doesn't tie its lifetime to that
+allocation. It's up to the caller to make sure that the `&CStr` isn't used after
+the allocation is freed.
 
 `count_bytes()` reports the number of bytes before the terminator. Nothing so
 far has checked or assumed that those bytes are UTF-8. `to_bytes()` exposes
@@ -97,12 +99,13 @@ fn category_label(category: u32) -> &'static str {
 
 /// # Safety
 ///
-/// `out_len` must be a valid, writable pointer.
+/// `out_len` must be non-null, aligned, and valid for writes.
 #[unsafe(export_name = "bm_category_label")]
 unsafe extern "C" fn category_label_ffi(category: u32, out_len: *mut usize) -> *const u8 {
     let label = category_label(category);
 
-    // SAFETY: The caller must provide a writable output pointer.
+    // SAFETY: The caller guarantees that `out_len` is non-null, aligned, and
+    // valid for writes.
     unsafe { out_len.write(label.len()) };
     label.as_ptr()
 }
