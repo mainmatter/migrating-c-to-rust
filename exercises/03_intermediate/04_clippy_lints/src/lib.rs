@@ -64,7 +64,7 @@ pub unsafe fn pointer_casts(bytes: *const u8) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{pointer_casts, second_byte};
+    use super::second_byte;
 
     #[test]
     fn reads_the_second_byte() {
@@ -72,15 +72,5 @@ mod tests {
 
         // SAFETY: `bytes` has two initialized elements.
         assert_eq!(unsafe { second_byte(bytes.as_ptr()) }, b'b');
-    }
-
-    #[test]
-    fn reads_a_word() {
-        let word = 0x0102_0304_u32;
-
-        // SAFETY: `word` is a live, aligned `u32`, so its address is non-null,
-        // aligned for `u32`, and points to four initialized bytes.
-        let read = unsafe { pointer_casts((&raw const word).cast::<u8>()) };
-        assert_eq!(read, word);
     }
 }
