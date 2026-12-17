@@ -203,7 +203,7 @@ that a C caller lies about a buffer length, or that two libraries expect
 different allocators. Keep writing tests, use a debugger when they fail, and
 treat every FFI contract as something to validate at the boundary.
 
-## Head to the exercise
+## Exercise
 
 You'll work through a small FFI module with the full lint set already switched
 on. Some warnings are mechanical, others point to a real bug. The point isn't to

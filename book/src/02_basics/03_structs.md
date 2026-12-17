@@ -78,7 +78,7 @@ A one-field `repr(C)` struct has the same size and alignment as its field too,
 but some ABIs pass a struct differently from the bare value inside it.
 `repr(transparent)` guarantees they're passed the same way.
 
-## Head to the exercise
+## Exercise
 
 The exercise gives you a C header, and you write the matching Rust types from
 scratch. `Point` is a plain struct of two `double`s. `Shape` holds a one-byte

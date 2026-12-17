@@ -133,7 +133,7 @@ Use `CStr` and `CString` for traditional C strings, `&str` and `String` for Rust
 text, and byte slices when the value isn't text. Convert between them at the
 boundary instead of treating their pointers as interchangeable.
 
-## Head to the exercise
+## Exercise
 
 In `exercises/03_intermediate/07_strings`, accept a traditional C string,
 convert it through `CStr` to `&str`, and return a borrowed tag name as a pointer

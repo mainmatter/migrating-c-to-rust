@@ -70,7 +70,7 @@ operations, such as `bm_thing_update_with(...)`, over one setter per field, and
 treat the boundary as a small set of verbs, not a mirror of your internal
 struct.
 
-## Head to the exercise
+## Exercise
 
 You'll update your solution to exercise 2.10 with the two rules from this
 section.

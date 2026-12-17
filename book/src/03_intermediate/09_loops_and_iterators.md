@@ -117,7 +117,7 @@ converted them into safe Rust slices, strings, or collections. Pointer
 validation and slice construction stay in the boundary adapter; the iterator
 chain operates only on safe Rust values.
 
-## Head to the exercise
+## Exercise
 
 The starter code in `exercises/03_intermediate/09_loops_and_iterators` is
 behaviorally correct, so its tests already pass. `wr` fails because Clippy finds

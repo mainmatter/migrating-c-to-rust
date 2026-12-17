@@ -111,7 +111,7 @@ deployment target is different, _or you add code that will make the compiler
 change the generated code even a bit_, this will be a bug that takes you weeks
 to troubleshoot in the worst case.
 
-## Head to the exercise
+## Exercise
 
 The exercise turns this around: the Rust binding stays fixed and correct-looking
 while the C implementation drifts underneath it. It is the same mismatch, and

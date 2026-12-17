@@ -98,7 +98,7 @@ This guarantee is what makes these types usable in FFI signatures. For anything
 else, such as `Option<bool>` or `Option<u32>`, the layout is a compiler decision
 and can't be used in FFI signatures.
 
-## Head to the exercise
+## Exercise
 
 The exercise is one function: take a raw pointer the way C would hand it over,
 read a field out of what it points to, and return `None` when there is nothing

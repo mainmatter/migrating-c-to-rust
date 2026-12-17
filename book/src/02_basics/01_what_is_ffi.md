@@ -83,7 +83,7 @@ pub extern "C" fn add(a: i32, b: i32) -> i32 {
 `extern "C" fn` tells `rustc` to use the C calling convention for this function.
 `#[unsafe(no_mangle)]` keeps the symbol name exactly as written.
 
-## Head to the exercise
+## Exercise
 
 You'll write this block for a `bm_add` function implemented in C.
 

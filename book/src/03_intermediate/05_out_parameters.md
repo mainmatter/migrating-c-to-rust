@@ -106,7 +106,7 @@ pieces represent, then choose the Rust return type that represents it directly.
 The compatibility adapter splits that value back into the return value and
 out-parameter C expects.
 
-## Head to the exercise
+## Exercise
 
 In `exercises/03_intermediate/05_out_parameters`, implement `page_location` so
 that it returns a bookmark's page and slot as a `(page, slot)` tuple instead of

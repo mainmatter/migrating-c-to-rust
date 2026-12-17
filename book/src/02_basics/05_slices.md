@@ -98,7 +98,7 @@ different matter, which
 [Allocation, allocators, and mixing them](../03_intermediate/02_allocators.md)
 covers.
 
-## Head to the exercise
+## Exercise
 
 The exercise asks you to implement two functions that take a pointer and a
 length the way C would pass them: one that reads the items, and one that

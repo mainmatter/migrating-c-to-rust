@@ -143,7 +143,7 @@ The `# Safety` section tells you what `'a` means in practice. Without it, a
 caller could keep the reference around long after the C library freed the
 `Config`, and nothing would stop them.
 
-## Head to the exercise
+## Exercise
 
 The exercise is one function: swap the two `i32`s that a pair of raw pointers
 point to.

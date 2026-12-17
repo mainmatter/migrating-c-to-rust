@@ -149,7 +149,7 @@ the C and Rust versions and compare their results. This is called differential
 testing. The exercise uses the simpler form of running the same assertions
 against both implementations.
 
-## Head to the exercise
+## Exercise
 
 The exercise in `exercises/03_intermediate/01_rewrite_a_module` replaces
 `bm_version.c`. Configure the crate to produce a static library, then make the

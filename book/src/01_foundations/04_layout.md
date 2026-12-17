@@ -124,7 +124,7 @@ The others cover enum discriminants, single-field wrappers, and changes to
 padding and alignment, and each one comes up together with the problem it
 solves.
 
-## Head to the exercise
+## Exercise
 
 The exercise has two halves. First, work out the size and alignment of a few
 types on paper and write the numbers down as constants, which the tests compare
