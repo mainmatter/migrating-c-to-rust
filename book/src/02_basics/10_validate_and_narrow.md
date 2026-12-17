@@ -85,7 +85,7 @@ pub enum BmReadStatus { Ok, Eof, IoError }
 pub extern "C" fn bm_read(/* … */, out_bytes: Option<NonNull<usize>>) -> BmReadStatus;
 ```
 
-## Head to the exercise
+## Exercise
 
 We'll continue the porting work with `bm_normalize_url`, a C function that
 normalizes a given URL by lowercasing it and writing the normalized string into

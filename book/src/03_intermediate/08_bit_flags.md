@@ -87,7 +87,7 @@ fn flags_from_c(raw: u32) -> Result<FindFlags, ()> {
 The safe search function accepts only `FindFlags`, so the boundary is the one
 place that knows C supplied an untyped integer.
 
-## Head to the exercise
+## Exercise
 
 In `exercises/03_intermediate/08_bit_flags`, update a set of bookmark output
 fields using separate enable and disable masks. Detect conflicting changes with

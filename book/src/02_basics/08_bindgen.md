@@ -51,7 +51,7 @@ You would typically wrap them in a safe, idiomatic API. This is the common
 `-sys` crate pattern: a `<crate>-sys` crate holds the raw bindings, while the
 `<crate>` crate on top exposes the safe abstractions.
 
-## Head to the exercise
+## Exercise
 
 Replace the hand-written `extern` block from the previous section with `bindgen`
 in `build.rs`. The tests stay identical.

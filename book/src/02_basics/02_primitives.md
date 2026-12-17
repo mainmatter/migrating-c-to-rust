@@ -105,7 +105,7 @@ Two details about those casts are worth naming:
   same size and the same alignment on every target, and every bit pattern is
   valid for both. That makes the cast purely a compile time check.
 
-## Head to the exercise
+## Exercise
 
 The exercise gives you a C library over bytes with its bindings already written,
 and two small wrappers to finish.

@@ -117,7 +117,7 @@ check, then justify, then perform the operation. Writing the `// SAFETY:`
 comment is often how you find out that a check is missing. If you can't finish
 the sentence, the code isn't sound yet.
 
-## Head to the exercise
+## Exercise
 
 The exercise is one function: return the last byte of a slice, or `None` if the
 slice is empty, reading the byte with `get_unchecked`. Work out the condition

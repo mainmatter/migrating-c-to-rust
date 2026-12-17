@@ -144,7 +144,7 @@ A quick test is enough: write a small generic function that panics, run it with
 See the [stabilization PR][v0-mangling] and the
 [v0 symbol-format documentation][v0-format] for details.
 
-## Head to the exercise
+## Exercise
 
 In this exercise a small C helper and its Rust binding disagree about something
 that only shows up once you call across the boundary. Build it with

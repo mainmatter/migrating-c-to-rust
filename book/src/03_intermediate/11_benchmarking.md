@@ -220,7 +220,7 @@ sampled CPU time accumulated. Then record a profile for the C implementation, or
 for the version before your change, and compare it with the new profile. This
 shows which functions now take more CPU time and explains the slower benchmark.
 
-## Head to the exercise
+## Exercise
 
 The exercise is in `exercises/03_intermediate/11_benchmarking`. It ships with
 the C benchmark. Replace the `bm_normalize_url_rust` stub and add the matching

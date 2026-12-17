@@ -119,7 +119,7 @@ To send a Rust enum to C in this shape, convert the other way: set the tag, and
 write the variant's data into the matching union field. Writing a union field is
 safe, so that direction needs no `unsafe` at all.
 
-## Head to the exercise
+## Exercise
 
 The exercise mirrors a C tagged union for you, next to the Rust enum the rest of
 the code works with. Convert that enum into the C struct, setting the tag and

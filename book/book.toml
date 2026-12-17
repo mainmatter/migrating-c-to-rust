@@ -9,6 +9,7 @@ edition = "2024"
 
 [preprocessor.exercise-linker]
 exercise_root_url = "https://github.com/mainmatter/migrating-c-to-rust/tree/main/exercises"
+exercise_dir = "../exercises"
 
 [preprocessor.link-shortener]
 base_url = "https://c2r.io"

@@ -101,7 +101,7 @@ a file, `ENOENT` means a missing file, which may be an empty database, while a
 read failure or corrupt file remains an error. The domain decides which outcomes
 are ordinary; the fact that C reported them as integers doesn't.
 
-## Head to the exercise
+## Exercise
 
 In `exercises/03_intermediate/06_error_codes`, implement `change_bookmark_id` so
 that it reports its failures as a `Result<(), ChangeIdError>` instead of C

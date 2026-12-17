@@ -129,7 +129,7 @@ provenance. On Linux there is even more experimental support for native tracing
 that attempts to trace which bytes C touched and keep tracking for all others,
 but none of it is ready for production use yet.
 
-## Head to the exercise
+## Exercise
 
 The exercise is in `exercises/03_intermediate/10_miri`. It contains a small Rust
 wrapper around `tag_normalize` from `tag.c`, a module we haven't ported yet. Its

@@ -194,7 +194,7 @@ impl Drop for OwnedWidget {
 }
 ```
 
-## Head to the exercise
+## Exercise
 
 The exercise has both directions, each with a twist the examples above don't
 have. First, expose a Rust `Stats` type to C as a handle. Unlike the counter, it

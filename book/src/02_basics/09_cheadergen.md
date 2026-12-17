@@ -72,7 +72,7 @@ why. None of this is a knock on `cbindgen`: it's what the constraints of the era
 allowed. `cheadergen` exists because those constraints have since eased, letting
 us build something with better diagnostics and fewer surprises.
 
-## Head to the exercise
+## Exercise
 
 You'll port the `bm_strlower` function to Rust and call
 `cheadergen generate --lang c --output-dir c_test -p bm_cheadergen` to generate

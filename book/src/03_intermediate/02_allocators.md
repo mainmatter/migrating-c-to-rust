@@ -128,7 +128,7 @@ There are several workable strategies:
    different allocation system while still using standard owning types such as
    `Box` and `Vec`.
 
-## Head to the exercise
+## Exercise
 
 In `exercises/03_intermediate/02_allocators`, you'll write a global allocator
 that wraps the system allocator and counts every allocation and deallocation.
