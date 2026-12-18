@@ -1,4 +1,6 @@
 # Using `lldb`/`gdb`
+So far you've learned how to replace a C module with Rust and how to hand memory
+across the boundary safely. This section is about debugging through this boundary.
 
 At some point in a migration, you'll hit a crash at the FFI boundary with little
 to go on. A C caller passes a string without the NUL terminator the API
@@ -8,17 +10,17 @@ a `SIGSEGV` and dies before Rust can give you a tidy panic message or backtrace.
 `gdb` and `lldb` can show the mixed C/Rust stack. Set a breakpoint in Rust, step
 into C, and inspect both sides of the boundary in one session.
 
-## Build with debug information
+## Building with debug information
 
-Build both sides of the boundary with debug information. Cargo's `dev` profile
-already sets `debug = true`; for a release build, add this to `Cargo.toml`:
+On the Rust side, Cargo's `dev` profile already sets `debug = true`. For a
+release build, add this to `Cargo.toml`:
 
 ```toml
 [profile.release]
 debug = true
 ```
 
-If `build.rs` compiles the C code with `cc`, pass `-g` there too:
+On the C side, if `build.rs` compiles the C code with `cc`, pass `-g`:
 
 ```rust,no_run
 cc::Build::new()
@@ -28,10 +30,10 @@ cc::Build::new()
     .compile("shout");
 ```
 
-Forget it and you get Rust frames with line numbers and C frames without:
-precisely the half of the stack you opened the debugger for.
+Without `-g`, you can step into C but can't see which line you're on or what the
+arguments were.
 
-## Start the debugger
+## Starting the debugger
 
 Use `rust-gdb` or `rust-lldb` rather than plain `gdb` and `lldb`. They're thin
 wrappers that load Rust's pretty-printers, which is what makes a `String`,
@@ -60,7 +62,7 @@ If you prefer a graphical frontend, `rust-gdbgui` starts the browser-based
 rust-gdbgui target/debug/bm_lldb_gdb
 ```
 
-## Walk across the boundary
+## Walking across the boundary
 
 If you already know one debugger and need the equivalent command in the other,
 keep the official [GDB to LLDB command map](https://lldb.llvm.org/use/map.html)
@@ -82,23 +84,30 @@ Process 51234 stopped
     frame #3: bm_lldb_gdb`bm_lldb_gdb::main at main.rs:2
 ```
 
-C frames and Rust frames are interleaved, and the numbering tells you which way
-to walk: frame #0 is where execution stopped, and every higher number is one of
-its callers. `up` moves toward callers, `down` back toward the stop. So the code
-that handed over the bad value is always _up_, whichever language crashed. If
-Rust crashed, `up` gets you to the C caller and the arguments it passed. If C
-crashed, `up` gets you to the Rust frame that supplied them.
+When the debugger stops the program, it numbers the frames, which can be either
+C or Rust:
+
+- **Frame #0** is the function where execution stopped.
+- **Frame #1** is the function that called #0.
+- **Frame #2** is the function that called #1, and so on.
+
+The debugger is always "looking at" one frame, and by default that's #0. `up`
+moves your view to the caller, and `down` moves back toward #0. Whichever
+language crashed, `up` takes you to the code that called it, and the caller is
+where the arguments came from.
 
 From there the usual commands work in both debuggers: `s` steps into a call, `n`
 steps over one, `finish` runs the current frame to completion, `bt` prints the
 stack, and `p` prints a value.
 
-For a `char *out`, inspect the bytes directly: `x/s out` in `gdb`, and either
-`x/s out` or `memory read --format c-string out` in `lldb` (the format name is
-`c-string`, with the hyphen; `cstring` is rejected). For a raw buffer, use
-`x/16xb out` in `gdb` or `memory read --size 1 --count 16 --format x out` in
-`lldb`. This quickly tells you whether the pointer, length, and terminator agree
-with the FFI contract.
+Printing a pointer only shows an address. To see what it points to, read the
+memory directly. This shows whether the pointer, length, and terminator look
+right.
+
+| To see                  | `gdb`        | `lldb`                                           |
+| ----------------------- | ------------ | ------------------------------------------------ |
+| A C string: `char *out` | `x/s out`    | `x/s out` or `memory read --format c-string out` |
+| A raw buffer: 16 bytes  | `x/16xb out` | `memory read --size 1 --count 16 --format x out` |
 
 When the process dies outright, you don't need a breakpoint at all. Run it, let
 it take the signal, and print the stack:
@@ -111,7 +120,8 @@ Process 51234 stopped
 ```
 
 The frame you land in is where the bad pointer was dereferenced, which is not
-necessarily where the bug is. Walk up until the values stop making sense.
+necessarily where the bug is. Walk up until you find where the value first goes
+wrong.
 
 ## A note on Rust symbol names
 
@@ -147,7 +157,7 @@ See the [stabilization PR][v0-mangling] and the
 ## Head to the exercise
 
 In this exercise a small C helper and its Rust binding disagree about something
-that only shows up once you call across the boundary. Build it with
+that only shows up once you make a call across the boundary. Build it with
 `cargo build -p bm_lldb_gdb`, then debug `target/debug/bm_lldb_gdb`. No
 `println!` allowed.
 
