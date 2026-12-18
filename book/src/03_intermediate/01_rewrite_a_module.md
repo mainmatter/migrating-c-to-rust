@@ -129,11 +129,8 @@ running the same C caller twice:
 2. then, it omits `bm_version.c`, links the unchanged caller with the
    Rust static library, and runs it again.
 
-The second step is what proves that the Rust static library exposes the ABI and symbol
-promised by the header.
-
-Additionally, a Rust unit test independently checks the function's return value
-to prove correctness of the function itself.
+The second step proves that the linker can find the `bm_version` symbol in the
+Rust static library. A separate Rust unit test checks the function's return value.
 
 ## Tips
 

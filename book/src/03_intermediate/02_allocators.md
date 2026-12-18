@@ -21,6 +21,7 @@ all on a different architecture.
 ## Crossing the boundary in practice
 
 There are several workable strategies:
+
 1. **Use C allocation APIs from Rust.** Rust can call a C constructor such as
    `bookmark_new` and wrap the returned pointer in an owning Rust type. Its
    `Drop` implementation releases the allocation by calling the matching C
@@ -54,7 +55,8 @@ There are several workable strategies:
 
    Inside `_free`:
    ```rust,no_run
-   // This will convert the raw pointer back into a Box and when dropped free the memory:
+   // Take ownership back from the raw pointer C passed in.
+   // `_foo` is dropped at the end of the scope, which frees the memory.
    let _foo = unsafe { Box::from_raw(ptr) };
    ```
 
@@ -94,7 +96,7 @@ There are several workable strategies:
 
 5. **Use the Allocator API.** As of this writing, the API is still experimental
    and only available on nightly Rust. It functions similarly to `GlobalAlloc`:
-   you have to implement your own allocator, but unlike the global one, it is a
+   you have to implement your own allocator, but unlike the global one, it's a
    lot more flexible and can be used on a per-variable basis. The new API adds
    an [Allocator](https://doc.rust-lang.org/std/alloc/trait.Allocator.html)
    trait and `Allocator` type parameters to many allocation-owning types, such
