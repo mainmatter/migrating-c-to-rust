@@ -1,6 +1,6 @@
 # Allocation, allocators, and mixing them
 
-In the previous section you saw how to replace a whole C module with Rust while
+In the previous section you learned how to replace a whole C module with Rust while
 keeping the interface identical. But most C code passes more than integers and
 borrowed strings across the boundary: it passes _ownership_. A function like
 `bookmark_new` allocates a `Bookmark` that someone else will free later. Who
@@ -18,17 +18,9 @@ if it happens to "work" on your machine because both forward to the same
 underlying `malloc` today. They might stop doing so tomorrow, or not do so at
 all on a different architecture.
 
-```text
-┌──────────────┐  Box::into_raw   ┌──────────────┐
-│ Rust global  │ ───────────────► │  C code      │
-│ allocator    │ ◄─────────────── │  (borrows)   │
-└──────────────┘  Box::from_raw   └──────────────┘
-```
-
 ## Crossing the boundary in practice
 
 There are several workable strategies:
-
 1. **Use C allocation APIs from Rust.** Rust can call a C constructor such as
    `bookmark_new` and wrap the returned pointer in an owning Rust type. Its
    `Drop` implementation releases the allocation by calling the matching C
@@ -39,16 +31,29 @@ There are several workable strategies:
    wrapper.
 
 2. **Use Rust allocators from C.** A Rust type that crosses the boundary will
-   need a matching `_new`/`_free` pair exported through FFI. `_new` in Rust is
-   paired with `_free` in Rust; C only ever holds the pointer and calls the Rust
-   functions to allocate or free an object of that type.
+   need a matching constructor and destructor pair exported through FFI:
+   `_new`/`_free`. Because both run in Rust, the memory is always freed
+   by the allocator that created it. C only ever holds the pointer and calls the
+   Rust functions to allocate or free an object of that type.
 
    The basic pattern for this is to convert a `Box` to and from a raw pointer
    with `into_raw` and `from_raw`:[^3]
 
+   ```text
+   ┌──────────────┐  Box::into_raw   ┌──────────────┐
+   │ Rust global  │ ───────────────► │  C code      │
+   │ allocator    │ ◄─────────────── │  (borrows)   │
+   └──────────────┘  Box::from_raw   └──────────────┘
+   ```
+
+   Inside `_new`:
    ```rust,no_run
    let foo = Box::new(42);
    let ptr = Box::into_raw(foo);
+   ```
+
+   Inside `_free`:
+   ```rust,no_run
    // This will convert the raw pointer back into a Box and when dropped free the memory:
    let _foo = unsafe { Box::from_raw(ptr) };
    ```
