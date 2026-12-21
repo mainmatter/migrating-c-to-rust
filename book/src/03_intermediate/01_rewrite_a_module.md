@@ -7,10 +7,10 @@ one C module with Rust while the rest of the program stays in C.
 
 ## Picking the first module
 
-There is no universally best place to start. A leaf module is often a good
+There's no universally best place to start. A leaf module is often a good
 choice because it has few dependencies. The program's entry point can also work
 if it mostly calls other modules through simple interfaces. Sometimes the best
-boundary does not match an existing source file at all, and it is worth
+boundary does not match an existing source file at all, and it's worth
 extracting a small module before porting it.
 
 The right choice depends on the codebase, but a few guidelines help:
@@ -65,7 +65,7 @@ The exercise uses an even smaller boundary than these modules: a one-function
 `bm_version` module. Its behavior is intentionally trivial so that the work is
 limited to replacing a C object file with a Rust static library.
 
-## Preserve the existing contract
+## Preserving the existing contract
 
 When possible, an incremental migration replaces the module's _object file_
 without changing the interface used by the remaining C code. The existing C
@@ -93,15 +93,14 @@ implementation behind the symbol changed. The linker resolves the same symbol
 names as before; it just finds them in our Rust static library instead of the
 old object file.
 
-That is a migration constraint, not necessarily the interface we want in the
+That's a migration constraint, not necessarily the interface we want in the
 long term. Some C headers expose globals, macros, shared data structures, or
 ownership assumptions that cannot be reproduced cleanly in Rust. In those cases,
 we can introduce a small compatibility layer and improve the interface
 separately.
 
-After that, all you have to do is link against the replacement library written
-in Rust instead of the original one written in C. Cargo must first produce the
-right kind of artifact:
+After that, all you have to do is link against the Rust static library instead
+of the C object file. Cargo must first produce the right kind of artifact:
 
 ```toml
 [lib]
@@ -126,12 +125,12 @@ the entire implementation.
 A rewrite must not change observable behavior. The exercise checks this by
 running the same C caller twice:
 
-1. first it links the caller with `bm_version.c` and runs the all-C baseline;
-2. then it omits `bm_version.c`, links the unchanged caller with the Rust
-   archive, and runs it again.
+1. first it links the C caller with `bm_version.c` and runs the all-C baseline;
+2. then, it omits `bm_version.c`, links the unchanged caller with the
+   Rust static library, and runs it again.
 
-A Rust unit test independently checks the function's return value. The C link is
-what proves that the archive exposes the ABI and symbol promised by the header.
+The second step proves that the linker can find the `bm_version` symbol in the
+Rust static library. A separate Rust unit test checks the function's return value.
 
 ## Tips
 

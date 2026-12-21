@@ -1,8 +1,9 @@
 # Out-parameters
 
-A literal port can preserve shapes that exist because of C's type system rather
-than because of the program's domain. The code may work, but its Rust API still
-asks callers to follow conventions that Rust can express directly.
+In the previous sections we focused on getting a migration to work. If you port
+the code literally, though, you risk preserving some C patterns unnecessarily,
+missing out on much of the benefit of the migration, which comes from Rust's
+expressive APIs.
 
 The following sections cover five common transformations, starting here with
 out-parameters. Each one starts with a recognizable C shape, identifies the
@@ -36,8 +37,8 @@ fn split_duration(total_seconds: u32, out_minutes: &mut u32, out_seconds: &mut u
 ```
 
 The caller must create two variables before it can call the function, even
-though those variables have no useful value yet. The signature also describes
-the mechanism inherited from C rather than the values being computed.
+though those variables have no useful value yet. Rather than conveying the
+function's intent, the signature exposes a mechanism inherited from C.
 
 Rust can return both values, as a tuple or a struct:
 
@@ -47,7 +48,7 @@ fn split_duration(total_seconds: u32) -> (u32, u32) {
 }
 ```
 
-## Preserve an existing C boundary
+## Preserving an existing C boundary
 
 Existing C callers still need the original signature. Keep the out-parameters in
 a thin compatibility adapter that calls the Rust `split_duration` above and
@@ -84,10 +85,10 @@ Some C APIs allow an output pointer to be `NULL` when the caller doesn't need
 that output. In that case, the adapter checks each pointer before writing
 through it.
 
-## Recognize values split across channels
+## Recognizing values split across channels
 
-An out-parameter can combine with the ordinary return value to describe one
-logical result. Here is an example:
+Notice how in C, an out-parameter can combine with the ordinary return value to
+describe one logical result. Here is an example:
 
 ```c
 size_t bm_cursor_tags(BmCursor *cursor, const char ***out_tags);

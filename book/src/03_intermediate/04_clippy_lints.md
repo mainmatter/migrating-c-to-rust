@@ -1,6 +1,6 @@
 # Clippy lints for unsafe Rust and static verification
 
-In the previous section we learned how to debug an application, but debugging
+In the previous section you learned how to debug an application, but debugging
 only gets you so far: it starts from a crash you already have, and works
 backward to the root cause.
 
@@ -21,13 +21,16 @@ You already have several useful lints enabled by default.
 
 `improper_ctypes` and `improper_ctypes_definitions` are rustc lints,
 warn-by-default, and you've encountered them already: they're what complained
-about the non-FFI-safe types back in Chapter 2. `improper_ctypes` covers the
-types you declare in an `extern` block; `improper_ctypes_definitions` covers the
-ones you define with `extern "C"`. Between them they catch most type-level
-mistakes long before a linker gets involved.
+about the non-FFI-safe types back in
+[Chapter 2](../02_basics/06_opaque_types.md#a-c-type-behind-a-rust-handle).
+`improper_ctypes` checks the functions you declare in an `extern` block.
+`improper_ctypes_definitions` checks the functions you define with `extern "C"`.
+Both warn when a signature uses a type that isn't FFI-safe, such as `Vec` or
+`String`. They can't tell, however, whether an FFI-safe type matches what C
+expects, so a `usize` where C has a `uint32_t` still passes.
 
 `clippy::not_unsafe_ptr_arg_deref` is a correctness lint, so Clippy already
-marks it as deny rather than warn. It fires when a public safe function
+marks it as deny rather than warn.[^1] It fires when a public safe function
 dereferences a raw-pointer argument even though its signature places no
 requirements on the caller. Either make the function unsafe and document its
 pointer contract, or keep it safe and accept a type that can be dereferenced
@@ -47,7 +50,7 @@ You can configure a lint in code:
 ```
 
 Or you can use lint tables in `Cargo.toml`. We'll use `Cargo.toml` here to keep
-this crate-wide policy in one place:[^1]
+this crate-wide policy in one place:
 
 ```toml
 [lints.rust]
@@ -67,9 +70,10 @@ not a Clippy lint. It's worth mentioning here because it makes unsafe operations
 explicit, which is the foundation for the Clippy lints that follow. An
 `unsafe fn` means its caller has extra obligations. It doesn't mean every unsafe
 operation in the body is automatically justified. With this lint enabled, each
-dereference, FFI call, or other unsafe operation needs its own `unsafe {}`
-block. It's allow-by-default in edition 2021 and warn-by-default in edition
-2024, so it's worth denying explicitly either way.
+dereference, FFI call, or other unsafe operation needs to be inside an
+`unsafe {}` block. It's allow-by-default in edition 2021 and warn-by-default in
+edition 2024. Either way, it's worth setting it to `deny` to turn it into an
+error.
 
 Two lints take that idea a step further. `clippy::undocumented_unsafe_blocks`
 asks for a `// SAFETY:` comment before each unsafe block.
@@ -84,7 +88,7 @@ restriction lint and allow-by-default, so enable it explicitly.
 
 The pointer lints earn their keep when you're porting C habits mechanically.
 Pointer casts and pointer transmutes often compile without complaint, even when
-they introduce a stricter alignment requirement or hide a more direct API. A
+they introduce a stricter alignment requirement or hide a more idiomatic API. A
 warning doesn't necessarily mean that the code is wrong, but it's a good reason
 to double-check what the cast is claiming.
 
@@ -106,9 +110,9 @@ pub struct bm_db_t {/* … */}
 ```
 
 A crate-root `#![allow(non_snake_case)]` also silences names you genuinely got
-wrong. Prefer applying allows to individual items instead of whole modules or
+wrong. Prefer applying `allow` to individual items instead of whole modules or
 entire crates. Generated code you don't control is the exception that can
-justify a module-wide allow. Put it on the module containing the generated
+justify a module-wide `allow`. Put it on the module containing the generated
 bindings rather than on the entire crate.
 
 You can often avoid an `allow` for functions exposed to C. `no_mangle` uses the
@@ -125,7 +129,7 @@ pub extern "C" fn bm_normalize_url() {
 **Note:** `cheadergen` recognizes `export_name`, so it emits `BMNormalizeURL` in
 the C header while the Rust function keeps its idiomatic name.
 
-## Share lint settings across a workspace
+## Sharing lint settings across a workspace
 
 The configuration above applies to one crate. To use it across a workspace, put
 the tables in the root `Cargo.toml` instead. They've been available since Rust
@@ -177,7 +181,8 @@ That comment carries no information. The next reader still has to establish
 whether `raw` is non-null, initialized, and terminated. Write the reasoning
 down.
 
-It's the same discipline as the `# Safety` documentation from Chapter 1. The
+It's the same discipline as the `# Safety` documentation from
+[Chapter 1](../01_foundations/01_unsafe.md#safety-contracts). The
 function's `# Safety` section describes what its caller must guarantee. The
 local `// SAFETY:` comment describes why one operation can rely on those
 guarantees at this exact point in the implementation.
@@ -201,7 +206,9 @@ correctly aligned, valid, and live is the more difficult work.
 Other mistakes won't trigger a lint at all. No compiler warning can tell you
 that a C caller lies about a buffer length, or that two libraries expect
 different allocators. Keep writing tests, use a debugger when they fail, and
-treat every FFI contract as something to validate at the boundary.
+treat every FFI contract as something to validate at the boundary. In
+[Section 10](../03_intermediate/10_miri.md), you'll also learn how to catch
+undefined behavior with dynamic analysis.
 
 ## Head to the exercise
 
